@@ -5,6 +5,29 @@
 Firmware for the **ODI DFP-34X-2C2** GPON SFP ONU, with Calix/E7 OMCI
 compatibility and a Russian/English web interface.
 
+**[Download v1.0.0](https://github.com/n1ghtxzz/odi-calix-emulator/releases/tag/v1.0.0) · [Installation](https://github.com/n1ghtxzz/odi-calix-emulator/releases/download/v1.0.0/INSTALL.md) · [Calix/E7 profile](docs/CALIX-PROFILE.en.md) · [Report a bug](https://github.com/n1ghtxzz/odi-calix-emulator/issues/new?template=bug.yml)**
+
+## Before installing
+
+1. Check the **DFP-34X-2C2** model and back up the configuration off the stick. Both slots share the same settings.
+2. Download the TAR and SHA256SUMS from the same release. Compare the digest below and stop on any mismatch.
+3. Flash the inactive slot and start a trial boot. Check management access, O5 registration, the router’s WAN address and actual traffic. For voice, test inbound and outbound calls on the external PBX.
+4. Commit only after verifying service. If a check fails, follow the [rollback instructions](docs/FLASHING.md).
+
+**Verify the v1.0.0 image**
+
+Linux · `sha256sum odi-calix-v1.0.0.tar`
+
+PowerShell · `(Get-FileHash .\odi-calix-v1.0.0.tar -Algorithm SHA256).Hash.ToLower()`
+
+```text
+485169aafa8c2830faf1892e5c060a98c671706c125f6aa30e6cf1270928eebf
+```
+
+Share only reviewed log excerpts in public issues. Remove serial numbers, MAC addresses, LOIDs, passwords and SIP details. Keep the full diagnostic archive private.
+
+## Credits
+
 This is a fork of **[odi-oss by AndreZiviani](https://github.com/AndreZiviani/odi-oss)**,
 based on commit `6d933bafa45976b982b56fb6979cf856c49006fc`. Upstream copyright,
 attribution and GPL-2.0 licensing are retained. The upstream technical README
@@ -18,6 +41,7 @@ interface. Unfinished hardware DSCP changes are excluded.
 
 | Area | Stock (OEM) firmware | This firmware |
 |---|---|---|
+| Image verification | Varies by version | v1.0.0 SHA-256 with Linux and Windows commands |
 | OMCI interoperability | model-specific behavior | Calix/E7 profile support, including 241, 244, 251, 407, 65280–65283, 65311 and 65319 |
 | MIB browser | firmware-specific views | 106 classes, including 10 Calix/E7 models; numeric reads and hex entity IDs |
 | Web language | firmware-specific | RU/EN selector, 1762 reviewed dictionary entries; 10 confirmation sites exercised in 30 cases, 5 HTML dialogs and 4 setup steps checked |

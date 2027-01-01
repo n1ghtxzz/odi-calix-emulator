@@ -1,45 +1,50 @@
 name: Bug report
-description: Something does not work on a stick running odi-oss
+description: ODI DFP-34X-2C2 with Calix/E7 firmware • Ошибка прошивки
 labels: [bug]
 body:
   - type: textarea
     id: what
     attributes:
-      label: What happened
+      label: What happened / Что произошло
       description: What you did, what you expected, and what happened instead.
     validations:
       required: true
   - type: input
     id: version
     attributes:
-      label: Firmware version
+      label: Firmware version / Версия прошивки
       description: The first line of `cat /etc/version`, or the version on the web UI Status page.
-      placeholder: v1.2.2
+      placeholder: v1.0.0
     validations:
       required: true
   - type: input
     id: isp
     attributes:
-      label: ISP and OLT
+      label: ISP and OLT / Оператор и OLT
       description: Your ISP, and the OLT vendor if you know it.
     validations:
       required: true
   - type: textarea
     id: bundle
     attributes:
-      label: Diagnostics bundle
+      label: Redacted logs / Обезличенные журналы
       description: |
-        Download it from the web UI (Admin, "Download a diagnostics bundle"), or run
-        `/etc/scripts/diag-bundle.sh` on the stick and copy `/tmp/odi-diag.tar.gz` off it.
-        Then drag the .tar.gz file into this box.
-
-        Passwords are removed, and the serial number, MACs and LOID are cut to their last
-        four characters. Look it over before posting anyway: it holds your logs and
-        configuration. If the stick cannot boot our image, say so here instead.
+        Paste only the relevant lines. Remove serial numbers, MACs, LOIDs, PLOAM secrets, SIP details and phone numbers.
+        Do not attach diagnostics archives, configuration backups or personal profiles.
+        Вставьте только нужные строки без идентификаторов линии, паролей и номеров телефона.
+        Не прикладывайте архивы диагностики, резервные копии и личные профили.
+      render: text
     validations:
       required: false
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy / Конфиденциальность
+      options:
+        - label: I removed private information / Я удалил личные данные
+          required: true
   - type: textarea
     id: more
     attributes:
-      label: Anything else
-      description: Workarounds you tried, other hardware involved (router, media converter), when it started.
+      label: Anything else / Дополнительно
+      description: Router model, SFP link speed, O5 status and which services work.

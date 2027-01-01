@@ -91,7 +91,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          branch="dep-bump-$(date -u +%Y%m%d)"
+          branch="dep-bump-$(date -u +%Y%m%d)-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           git checkout -b "$branch"
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -101,8 +101,19 @@ jobs:
 
           $(cat /tmp/bump-summary.txt)"
           git push -u origin "$branch"
-          gh pr create --base main --head "$branch" \
+          if gh pr create --base main --head "$branch" \
             --title "deps: weekly upstream version check ($(date -u +%Y-%m-%d))" \
             --body "Automated (dependency-bump.yml): every pin tools/bump-deps.sh found behind, tested with \`make lint test kernel-tree busybox packages src releases\` before this PR was opened.
 
-          $(cat /tmp/bump-summary.txt)"
+          $(cat /tmp/bump-summary.txt)" 2>pr-error.log; then
+            exit 0
+          else
+            rc=$?
+          fi
+          cat pr-error.log >&2
+          if ! grep -Fq 'GitHub Actions is not permitted to create or approve pull requests' pr-error.log; then
+            exit "$rc"
+          fi
+          compare="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/main...${branch}?expand=1"
+          echo "::warning::Automatic PR creation is disabled. Review the tested branch at $compare"
+          printf '[Review changes and open a pull request](%s)\n' "$compare" >> "$GITHUB_STEP_SUMMARY"
